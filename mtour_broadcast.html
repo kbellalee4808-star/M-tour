@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M TOUR 2026 — 포커 토너먼트 방송</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif+KR:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: rgba(201,168,76,0.15);
+  --cream: #F5EDD6;
+  --dark: #0A0805;
+  --dark2: #110E08;
+  --dark3: #1A1510;
+  --mid: #2A2318;
+  --text-muted: rgba(245,237,214,0.45);
+  --text-dim: rgba(245,237,214,0.25);
+  --red-hot: #C0392B;
+  --border: rgba(201,168,76,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── Noise overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(192,57,43,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 20%, rgba(192,57,43,0.04) 0%, transparent 60%);
+}
+
+/* Card suits watermark */
+.suits-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32vw;
+  opacity: 0.018;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.gold-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 0 auto 2.5rem;
+  opacity: 0.6;
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+.badge-top {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 1s ease 0.3s both;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(5rem, 16vw, 14rem);
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+  color: var(--cream);
+  animation: fadeUp 1s ease 0.4s both;
+  position: relative;
+}
+
+.hero h1 .m { color: var(--gold); }
+
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  animation: fadeUp 1s ease 0.55s both;
+}
+
+.hero-date {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fadeUp 1s ease 0.7s both;
+}
+
+.hero-date .line { flex: 1; max-width: 60px; height: 1px; background: var(--border); }
+.hero-date span {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeUp 1s ease 1s both;
+}
+.scroll-hint span { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); }
+.scroll-arrow {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6) translateY(-8px); }
+  50% { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 2rem; position: relative; }
+
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 0 auto;
+  max-width: 1100px;
+}
+
+/* ── SCHEDULE ── */
+.schedule-section { background: var(--dark2); }
+
+.day-timeline {
+  margin-top: 3rem;
+  position: relative;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 40px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold-dim), var(--gold-dim) 80%, transparent);
+}
+
+.day-item {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.day-item.visible { opacity: 1; transform: translateX(0); }
+
+.day-num {
+  width: 80px;
+  flex-shrink: 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.day-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--dark2);
+  border: 1.5px solid var(--gold);
+  margin: 0 auto 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.day-circle.hot { background: var(--red-hot); border-color: var(--red-hot); }
+.day-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.day-dot.hot { background: white; }
+.day-label-num {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 28px;
+  color: var(--gold);
+  line-height: 1;
+}
+.day-date-str { font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; }
+
+.day-content {
+  flex: 1;
+  background: var(--dark3);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.day-content::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  opacity: 0.4;
+}
+.day-content.finale {
+  border-color: rgba(201,168,76,0.5);
+  background: linear-gradient(135deg, var(--dark3), rgba(201,168,76,0.04));
+}
+.day-content.finale::before { opacity: 1; }
+
+.day-tag {
+  display: inline-flex; align-items: center;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.tag-normal { background: rgba(201,168,76,0.1); color: var(--gold); border: 0.5px solid rgba(201,168,76,0.3); }
+.tag-hot { background: rgba(192,57,43,0.15); color: #E74C3C; border: 0.5px solid rgba(192,57,43,0.3); }
+.tag-finale { background: rgba(201,168,76,0.2); color: var(--gold-light); border: 0.5px solid var(--gold); }
+
+.day-title-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.day-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.day-hook {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: rgba(201,168,76,0.06);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 13px;
+  color: var(--cream);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* ── HOOKS ── */
+.hooks-section { background: var(--dark); }
+
+.hooks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+
+.hook-card {
+  background: var(--dark);
+  padding: 2rem;
+  transition: background 0.3s ease;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease, background 0.3s ease;
+}
+.hook-card.visible { opacity: 1; transform: translateY(0); }
+.hook-card:hover { background: var(--dark3); }
+
+.hook-situation {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hook-situation::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.hook-quote {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.hook-quote::before { content: '"'; color: var(--gold); font-size: 1.4rem; }
+.hook-quote::after { content: '"'; color: var(--gold); font-size: 1.4rem; }
+
+.hook-desc { font-size: 12px; color: var(--text-muted); }
+
+/* ── PHRASES ── */
+.phrases-section { background: var(--dark2); }
+
+.phrase-tabs {
+  display: flex; gap: 0;
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.phrase-tab {
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -1px;
+}
+.phrase-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.phrase-tab:hover { color: var(--cream); }
+
+.phrase-panel { display: none; padding: 1.5rem 0; }
+.phrase-panel.active { display: block; }
+
+.phrase-row {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid rgba(201,168,76,0.08);
+}
+.phrase-row:last-child { border-bottom: none; }
+
+.ptag {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.15em;
+  padding: 3px 10px; border-radius: 20px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.pt-blue { background: rgba(52,152,219,0.12); color: #5DADE2; border: 0.5px solid rgba(52,152,219,0.25); }
+.pt-amber { background: rgba(201,168,76,0.12); color: var(--gold-light); border: 0.5px solid var(--border); }
+.pt-red { background: rgba(192,57,43,0.12); color: #E74C3C; border: 0.5px solid rgba(192,57,43,0.25); }
+.pt-green { background: rgba(39,174,96,0.12); color: #58D68D; border: 0.5px solid rgba(39,174,96,0.25); }
+
+.phrase-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cream);
+  flex: 1;
+}
+
+.copy-btn {
+  font-size: 11px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 0.5px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+.copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+.copy-btn.done { border-color: #58D68D; color: #58D68D; }
+
+/* ── CHECKLIST ── */
+.prep-section { background: var(--dark); }
+
+.prep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.prep-card {
+  background: var(--dark3);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.prep-card.visible { opacity: 1; transform: translateY(0); }
+
+.prep-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  color: var(--gold-light);
+}
+
+.check-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid rgba(201,168,76,0.05);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.check-item:hover { color: var(--cream); }
+.check-item:last-child { border-bottom: none; }
+.check-item.checked { color: var(--text-dim); text-decoration: line-through; }
+
+.check-box {
+  width: 16px; height: 16px; flex-shrink: 0;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 3px;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.check-item.checked .check-box {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+.check-mark {
+  width: 6px; height: 4px;
+  border-left: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold);
+  transform: rotate(-45deg) translateY(-1px);
+  display: none;
+}
+.check-item.checked .check-mark { display: block; }
+
+/* ── STRATEGY ── */
+.strategy-section { background: var(--dark2); }
+
+.strat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+@media (max-width: 700px) { .strat-grid { grid-template-columns: 1fr; } }
+
+.strat-card {
+  background: var(--dark2);
+  padding: 2rem;
+  transition: background 0.3s;
+}
+.strat-card:hover { background: var(--dark3); }
+
+.strat-num {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 4rem;
+  color: var(--gold-dim);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.strat-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.strat-title em { font-style: italic; color: var(--gold); }
+.strat-desc { font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+
+/* ── VIRAL ── */
+.viral-section { background: var(--dark); }
+
+.viral-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+@media (max-width: 600px) { .viral-row { grid-template-columns: repeat(2, 1fr); } }
+
+.viral-card {
+  background: var(--dark3);
+  padding: 1.5rem;
+}
+.viral-icon {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  display: block;
+}
+.viral-card-title { font-size: 14px; font-weight: 500; color: var(--gold-light); margin-bottom: 6px; }
+.viral-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+
+/* ── FINALE CTA ── */
+.cta-section {
+  background: var(--dark);
+  text-align: center;
+  padding: 8rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+}
+.cta-big {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--cream);
+  position: relative;
+}
+.cta-big span { color: var(--gold); }
+.cta-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  position: relative;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark2);
+  border-top: 0.5px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+footer span { color: var(--gold); opacity: 0.6; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(10,8,5,0.95), transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .timeline-line { left: 30px; }
+  .day-num { width: 60px; }
+  .day-label-num { font-size: 20px; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">M TOUR</div>
+  <div class="nav-links">
+    <a href="#schedule">일정</a>
+    <a href="#hooks">후킹 멘트</a>
+    <a href="#phrases">해설 표현</a>
+    <a href="#prep">준비 체크</a>
+    <a href="#strategy">방송 전략</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="suits-bg">♠</div>
+
+  <div class="gold-line"></div>
+  <div class="badge-top">해설가 & 중계 완전 기획 가이드</div>
+
+  <h1><span class="m">M</span> TOUR<br>2026</h1>
+
+  <div class="hero-sub">
+    포커 토너먼트 방송 플래너 — 챔피언의 탄생을 중계하다
+  </div>
+
+  <div class="hero-date">
+    <div class="line"></div>
+    <span>4월 19일 — 25일</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCHEDULE -->
+<section class="schedule-section" id="schedule">
+  <div class="container">
+    <div class="section-label">날짜별 방송 기획</div>
+    <div class="section-title">7일간의 <em>드라마</em></div>
+    <p style="color: var(--text-muted); font-size: 14px; max-width: 480px; line-height: 1.8;">
+      개막의 설렘부터 챔피언 탄생까지. 매일 다른 내러티브로 시청자를 사로잡는 방송 구성안입니다.
+    </p>
+
+    <div class="day-timeline">
+      <div class="timeline-line"></div>
+
+      <!-- D1 -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle"><div class="day-dot"></div></div>
+          <div class="day-label-num">D1</div>
+          <div class="day-date-str">4/19 토</div>
+        </div>
+        <div class="day-content">
+          <div class="day-tag tag-normal">개막 하이라이트</div>
+          <div class="day-title-text">드디어 막이 오릅니다</div>
+          <div class="day-desc">등록 현황 실시간 공유 · 주목 플레이어 소개 · 칩 스택 리더보드 첫 공개 · SNS 예고 스토리 업로드</div>
+          <div class="day-hook">"여러분, 드디어 M Tour의 막이 오릅니다. 이 테이블 위에서 누군가의 인생이 바뀔 수도 있습니다."</div>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle"><div class="day-dot"></div></div>
+          <div class="day-label-num">D2</div>
+          <div class="day-date-str">4/20 일</div>
+        </div>
+        <div class="day-content">
+          <div class="day-tag tag-normal">버블 긴장감</div>
+          <div class="day-title-text">머니버블 카운트다운</div>
+          <div class="day-desc">버블 플레이어 추적 · 숏스택 생존 스토리 · 올인 상황 클로즈업 · 실시간 버블 카운터 그래픽</div>
+          <div class="day-hook">"지금 이 순간, 상금권 바깥 플레이어들의 심장 소리가 들리나요?"</div>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle"><div class="day-dot"></div></div>
+          <div class="day-label-num">D3</div>
+          <div class="day-date-str">4/21 월</div>
+        </div>
+        <div class="day-content">
+          <div class="day-tag tag-normal">스택 전쟁</div>
+          <div class="day-title-text">빅스택의 압박이 시작된다</div>
+          <div class="day-desc">칩 리더 vs 미드스택 전략 대비 · 3-벳/4-벳 전쟁 집중 조명 · 평균 스택 대비 포지션 실시간 계산</div>
+          <div class="day-hook">"포지션이 곧 권력입니다. 지금 이 테이블에서 누가 왕인지 보이십니까?"</div>
+        </div>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle"><div class="day-dot"></div></div>
+          <div class="day-label-num">D4</div>
+          <div class="day-date-str">4/22 화</div>
+        </div>
+        <div class="day-content">
+          <div class="day-tag tag-hot">Day 2 개막</div>
+          <div class="day-title-text">살아남은 자들의 귀환</div>
+          <div class="day-desc">전날 하이라이트 2분 리캡 · 오늘의 주목 플레이어 TOP 5 공개 · "오늘의 핸드" 실시간 투표 코너</div>
+          <div class="day-hook">"살아남았다는 것만으로도 이미 그들은 무언가를 증명했습니다."</div>
+        </div>
+      </div>
+
+      <!-- D5 -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle hot"><div class="day-dot hot"></div></div>
+          <div class="day-label-num" style="color: #E74C3C;">D5</div>
+          <div class="day-date-str">4/23 수</div>
+        </div>
+        <div class="day-content">
+          <div class="day-tag tag-hot">클라이맥스 빌드업</div>
+          <div class="day-title-text">탑10의 심리전</div>
+          <div class="day-desc">TOP 10 플레이어 프로파일 집중 조명 · ICM 압박 설명 · 상금 구조 실감 중계 ("지금 이 칩이 얼마짜리?")</div>
+          <div class="day-hook">"오늘 자고 일어나면 파이널 테이블이 완성됩니다. 역사가 써지는 중입니다."</div>
+        </div>
+      </div>
+
+      <!-- D6 -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle hot"><div class="day-dot hot"></div></div>
+          <div class="day-label-num" style="color: #E74C3C;">D6</div>
+          <div class="day-date-str">4/24 목</div>
+        </div>
+        <div class="day-content">
+          <div class="day-tag tag-hot">파이널 전야</div>
+          <div class="day-title-text">9명의 이름이 결정된다</div>
+          <div class="day-desc">파이널 리스트 확정 전 생방 · 각 플레이어 스택 & 스타일 분석 · 내일 파이널 테이블 예고 콘텐츠</div>
+          <div class="day-hook">"내일 이 자리에 앉을 9명... 지금 보시는 분들 중 그 주인공이 계실 수도 있습니다."</div>
+        </div>
+      </div>
+
+      <!-- D7 FINALE -->
+      <div class="day-item">
+        <div class="day-num">
+          <div class="day-circle" style="border-color: var(--gold-light); background: var(--gold-dim);">
+            <div class="day-dot" style="background: var(--gold-light); width: 8px; height: 8px;"></div>
+          </div>
+          <div class="day-label-num" style="color: var(--gold-light);">🏆</div>
+          <div class="day-date-str" style="color: var(--gold);">4/25 금</div>
+        </div>
+        <div class="day-content finale">
+          <div class="day-tag tag-finale">파이널 테이블 & 챔피언 탄생</div>
+          <div class="day-title-text" style="color: var(--gold-light); font-size: 1.25rem;">오늘, 챔피언이 탄생합니다</div>
+          <div class="day-desc">플레이어 입장 인터뷰 → 딜 협상 중계 → 헤즈업 드라마 → 시상식 현장 · 유튜브 풀영상 업로드</div>
+          <div class="day-hook" style="border-left-color: var(--gold-light); background: rgba(201,168,76,0.06);">"포커는 결국 인생과 닮아 있습니다. 최선을 다한 모든 플레이어에게 박수를."</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOOKS -->
+<section class="hooks-section" id="hooks">
+  <div class="container">
+    <div class="section-label">상황별 후킹 멘트</div>
+    <div class="section-title">시청자의 <em>심장을 잡아라</em></div>
+    <p style="color: var(--text-muted); font-size: 14px; max-width: 480px; line-height: 1.8; margin-bottom: 0;">
+      상황마다 준비된 한 마디가 방송의 품격을 결정합니다.
+    </p>
+
+    <div class="hooks-grid">
+
+      <div class="hook-card">
+        <div class="hook-situation">개막 오프닝</div>
+        <div class="hook-quote">이 테이블 위에 올라온 건 칩이 아닙니다. 꿈입니다.</div>
+        <div class="hook-desc">대회 첫날 등록 시작 직전, 감성적 분위기 조성용</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-situation">올인 순간</div>
+        <div class="hook-quote">올인 — 이 두 글자가 인생을 바꿀 수 있습니다. 지금 이 순간을 지켜보십시오.</div>
+        <div class="hook-desc">빅핸드 올인 전 긴장감 고조 멘트</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-situation">버블 카운트다운</div>
+        <div class="hook-quote">상금권까지 딱 한 명. 이 테이블 어딘가에서 오늘 밤 가장 긴 기다림이 시작됩니다.</div>
+        <div class="hook-desc">버블 진입 시 시청자 집중도 폭발 타이밍</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-situation">배드비트 순간</div>
+        <div class="hook-quote">포커의 잔인함이란 바로 이겁니다. 완벽한 플레이도 무너질 수 있다는 것.</div>
+        <div class="hook-desc">강자 탈락 시 공감 + 극적 효과 동시 연출</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-situation">파이널 테이블 입장</div>
+        <div class="hook-quote">여기까지 살아남았다는 것 자체가 이미 승리입니다. 하지만 오늘, 단 한 명만이 챔피언이 됩니다.</div>
+        <div class="hook-desc">파이널 테이블 시작 전 최고조 멘트</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-situation">헤즈업 시작</div>
+        <div class="hook-quote">드디어 단둘이 남았습니다. 이제부터는 심리전입니다. 포커 IQ가 아닌 인간의 본능이 승부를 가릅니다.</div>
+        <div class="hook-desc">헤즈업 시작 직전 분위기 폭발</div>
+      </div>
+
+      <div class="hook-card" style="grid-column: 1 / -1; background: rgba(201,168,76,0.04); border-top: 0.5px solid var(--border);">
+        <div class="hook-situation" style="color: var(--gold-light);">광고 브레이크 전 클리프행어</div>
+        <div class="hook-quote" style="font-size: 1.1rem;">지금 이 핸드, 절대 채널 돌리시면 안 됩니다. 잠깐 쉬고 돌아오겠습니다.</div>
+        <div class="hook-desc">브레이크 직전 시청 이탈 방지 최강 기술 — 반드시 핸드 홀카드 공개 직전에 사용</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHRASES -->
+<section class="phrases-section" id="phrases">
+  <div class="container">
+    <div class="section-label">해설 표현집</div>
+    <div class="section-title">프로 해설가의 <em>언어</em></div>
+
+    <div class="phrase-tabs">
+      <div class="phrase-tab active" onclick="switchTab(this, 'strategy')">전략 해설</div>
+      <div class="phrase-tab" onclick="switchTab(this, 'drama')">감성 & 드라마</div>
+      <div class="phrase-tab" onclick="switchTab(this, 'engage')">시청자 참여</div>
+    </div>
+
+    <div id="panel-strategy" class="phrase-panel active">
+      <div class="phrase-row">
+        <span class="ptag pt-blue">포지션</span>
+        <span class="phrase-text">이 포지션에서 3-벳은 완전히 교과서적인 플레이입니다.</span>
+        <button class="copy-btn" onclick="cp(this,'이 포지션에서 3-벳은 완전히 교과서적인 플레이입니다.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-amber">블러프</span>
+        <span class="phrase-text">이 베팅 사이즈, 벨류인지 블러프인지 구분이 불가능합니다. 완벽한 폴라라이즈드 베팅이에요.</span>
+        <button class="copy-btn" onclick="cp(this,'이 베팅 사이즈, 벨류인지 블러프인지 구분이 불가능합니다.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-red">ICM</span>
+        <span class="phrase-text">ICM 관점에서 이 콜은 사실상 자살 행위에 가깝습니다. 하지만 칩 EV만 보면 맞는 플레이예요.</span>
+        <button class="copy-btn" onclick="cp(this,'ICM 관점에서 이 콜은 사실상 자살 행위에 가깝습니다.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-green">레인지</span>
+        <span class="phrase-text">레인지 어드밴티지가 확실한 상황, 여기서 체크는 오히려 의심스럽습니다.</span>
+        <button class="copy-btn" onclick="cp(this,'레인지 어드밴티지가 확실한 상황, 여기서 체크는 오히려 의심스럽습니다.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-amber">스택</span>
+        <span class="phrase-text">평균 스택의 절반도 안 됩니다. 지금 숏스택 전략으로 완전히 전환해야 할 시점이에요.</span>
+        <button class="copy-btn" onclick="cp(this,'평균 스택의 절반도 안 됩니다. 숏스택 전략으로 전환해야 할 시점이에요.')">복사</button>
+      </div>
+    </div>
+
+    <div id="panel-drama" class="phrase-panel">
+      <div class="phrase-row">
+        <span class="ptag pt-blue">서스펜스</span>
+        <span class="phrase-text">리버 카드 하나가 모든 것을 결정합니다. 숨을 참으십시오.</span>
+        <button class="copy-btn" onclick="cp(this,'리버 카드 하나가 모든 것을 결정합니다. 숨을 참으십시오.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-amber">탈락</span>
+        <span class="phrase-text">훌륭한 플레이어였습니다. 오늘 운이 따르지 않았을 뿐입니다. 박수 부탁드립니다.</span>
+        <button class="copy-btn" onclick="cp(this,'훌륭한 플레이어였습니다. 오늘 운이 따르지 않았을 뿐입니다.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-green">역전</span>
+        <span class="phrase-text">이런 게 포커입니다. 아직 리버가 남았습니다! 마지막 카드까지 눈을 떼지 마십시오.</span>
+        <button class="copy-btn" onclick="cp(this,'이런 게 포커입니다. 아직 리버가 남았습니다!')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-red">빅팟</span>
+        <span class="phrase-text">지금 이 팟, 오늘 이 대회 최대 팟일 수 있습니다. 여기서 인생이 바뀝니다.</span>
+        <button class="copy-btn" onclick="cp(this,'지금 이 팟, 오늘 이 대회 최대 팟일 수 있습니다.')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-blue">배드비트</span>
+        <span class="phrase-text">저 확률이 터졌습니다. 말이 안 나옵니다. 이것이 포커의 아름다운 잔인함입니다.</span>
+        <button class="copy-btn" onclick="cp(this,'저 확률이 터졌습니다. 이것이 포커의 아름다운 잔인함입니다.')">복사</button>
+      </div>
+    </div>
+
+    <div id="panel-engage" class="phrase-panel">
+      <div class="phrase-row">
+        <span class="ptag pt-blue">퀴즈</span>
+        <span class="phrase-text">여러분이라면 지금 이 상황, 콜하시겠어요 폴드하시겠어요? 댓글로 알려주세요!</span>
+        <button class="copy-btn" onclick="cp(this,'여러분이라면 지금 이 상황, 콜하시겠어요 폴드하시겠어요? 댓글로 알려주세요!')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-green">예측</span>
+        <span class="phrase-text">오늘의 챔피언 예측, 지금 댓글창 달궈주세요! 맞추신 분께는 특별 이벤트가 있을 수도 있습니다.</span>
+        <button class="copy-btn" onclick="cp(this,'오늘의 챔피언 예측, 지금 댓글창 달궈주세요!')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-amber">숫자</span>
+        <span class="phrase-text">지금 이 팟 하나가 신형 그랜저 한 대 값입니다. 실감이 되십니까?</span>
+        <button class="copy-btn" onclick="cp(this,'지금 이 팟 하나가 신형 그랜저 한 대 값입니다. 실감이 되십니까?')">복사</button>
+      </div>
+      <div class="phrase-row">
+        <span class="ptag pt-red">팔로우</span>
+        <span class="phrase-text">파이널 테이블 실시간 업데이트는 인스타그램 스토리에서 먼저 보실 수 있습니다. 팔로우 잊지 마세요.</span>
+        <button class="copy-btn" onclick="cp(this,'파이널 테이블 실시간 업데이트는 인스타그램 스토리에서 먼저 보실 수 있습니다.')">복사</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CHECKLIST -->
+<section class="prep-section" id="prep">
+  <div class="container">
+    <div class="section-label">방송 준비 체크리스트</div>
+    <div class="section-title">완벽한 방송을 위한 <em>준비</em></div>
+
+    <div class="prep-grid">
+
+      <div class="prep-card">
+        <div class="prep-card-title">📋 방송 전 준비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>참가자 명단 & 주목 플레이어 리서치</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>블라인드 구조표 숙지 (레벨별 시간)</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>상금 구조 외우기 (버블, ITM, FT, 우승)</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>오프닝/클로징 멘트 3개 준비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>비상 대화 소재 5개 (딜레이 대비)</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>각 플레이어 스타일 메모 (TAg/LAg/Nit)</div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-card-title">🎙️ 현장 필수 장비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>마이크 & 사운드 레벨 체크</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>실시간 칩카운트 확인 채널</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>홀카드 카메라 피드 확인</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>물 & 목 상태 관리 (생강차 권장)</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>스코어보드/리더보드 실시간 접근</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>프로듀서와 귓속말 채널 설정</div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-card-title">📱 SNS 방송 연동</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>방송 30분 전 예고 스토리 업로드</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>빅핸드 클립 즉시 업로드 담당 지정</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>댓글 퀴즈 타이밍 사전 기획</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>탈락자 배드비트 밈 소재 준비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>파이널 테이블 실시간 업데이트 일정</div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-card-title">🚨 긴급 상황 대비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>기술 오류 시 10분 대화 소재 준비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>룰 분쟁 시 해설 중립 유지 가이드</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>딜 제안 협상 중 해설 포인트 준비</div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"><div class="check-mark"></div></div>시간 초과 상황 클락 설명 멘트</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRATEGY -->
+<section class="strategy-section" id="strategy">
+  <div class="container">
+    <div class="section-label">방송 전략</div>
+    <div class="section-title">시청자를 <em>사로잡는</em> 3가지 무기</div>
+
+    <div class="strat-grid">
+      <div class="strat-card">
+        <div class="strat-num">01</div>
+        <div class="strat-title"><em>스토리텔링</em>의 힘</div>
+        <div class="strat-desc">한 플레이어를 "주인공"으로 설정하고 그의 여정을 따라가세요. "오늘 이분이 20만원 바이인으로 1억을 노립니다" — 시청자는 자연스럽게 감정이입합니다. 탈락할 때의 충격이 클수록 방송의 임팩트도 커집니다.</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">02</div>
+        <div class="strat-title"><em>숫자의 마법</em>을 써라</div>
+        <div class="strat-desc">상금을 실생활 단위로 환산해서 전달하세요. "지금 이 팟 하나가 신형 그랜저 한 대 값입니다." 숫자가 와닿는 순간 시청자의 심장이 뜁니다. 추상적인 숫자보다 구체적인 비교가 훨씬 강력합니다.</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">03</div>
+        <div class="strat-title"><em>참여형</em> 예측 게임</div>
+        <div class="strat-desc">"지금 폴드 치면 이상한 거 아닌가요? 여러분 생각은요?" 시청자를 해설의 공동 파트너로 만드세요. 댓글 참여율 3배 상승 효과. 시청자가 맞추면 함께 기뻐하고, 틀리면 함께 놀라세요.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIRAL -->
+<section class="viral-section">
+  <div class="container">
+    <div class="section-label">콘텐츠 바이럴 전략</div>
+    <div class="section-title">팔로워를 <em>늘리는</em> 방송 요소</div>
+
+    <div class="viral-row">
+      <div class="viral-card">
+        <span class="viral-icon">💥</span>
+        <div class="viral-card-title">배드비트 클립</div>
+        <div class="viral-card-desc">AA vs KK 역전, 리버 원아웃 배드비트 즉시 클립화. 포커 커뮤니티 공유 폭발 보장.</div>
+      </div>
+      <div class="viral-card">
+        <span class="viral-icon">🗳️</span>
+        <div class="viral-card-title">실시간 투표</div>
+        <div class="viral-card-desc">콜 vs 폴드 투표, 챔피언 예측 등 댓글 이벤트. 체류 시간과 인게이지먼트 동시 상승.</div>
+      </div>
+      <div class="viral-card">
+        <span class="viral-icon">📚</span>
+        <div class="viral-card-title">해설 강의</div>
+        <div class="viral-card-desc">빈 시간에 핸드레인지, ICM 간단 설명. 초보자 유입과 교육 콘텐츠로 구독자 전환.</div>
+      </div>
+      <div class="viral-card">
+        <span class="viral-icon">🏆</span>
+        <div class="viral-card-title">우승 순간 풀영상</div>
+        <div class="viral-card-desc">챔피언 탄생 순간 풀 영상을 유튜브 메인 콘텐츠로. 대회 후 가장 높은 조회수 보장.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container" style="position: relative;">
+    <div class="section-label" style="text-align:center;">April 19–25, 2026</div>
+    <div class="cta-big">역사의<br><span>목격자</span>가<br>되십시오</div>
+    <div class="cta-sub">포커는 결국 인생과 닮아 있습니다</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>M TOUR 2026</span> &nbsp;·&nbsp; 해설가 방송 기획 가이드 &nbsp;·&nbsp; 4월 19일 — 25일
+</footer>
+
+<script>
+// Tab switching
+function switchTab(el, panel) {
+  document.querySelectorAll('.phrase-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.phrase-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + panel).classList.add('active');
+}
+
+// Copy button
+function cp(btn, text) {
+  navigator.clipboard.writeText(text).catch(() => {});
+  btn.textContent = '완료!';
+  btn.classList.add('done');
+  setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1600);
+}
+
+// Toggle checklist
+function toggle(el) {
+  el.classList.toggle('checked');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.day-item, .hook-card, .prep-card').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
